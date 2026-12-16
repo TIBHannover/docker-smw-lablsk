@@ -11,6 +11,11 @@ This project adheres to [Semantic Versioning](https://semver.org/) and
   - Reads `context/Dockerfile` and `docker-compose.yml`, shows the newest version that declares support for the MediaWiki of the image; `OUTDATED_ARGS="--upstream"` shows the newest upstream version instead. `make lint` now also runs shellcheck on the script.
 
 ### Changed
+- ELN SMW adapter service: 1.0.0 → 1.1.0 (default of `ELN_SMW_ADAPTER_VERSION`)
+  - Dry run: a request with `"dry_run": true` runs a plugin without writing to the wiki; this is what the dry run of `Special:ELNSMWAdapterUI` (2.1.0 and later) needs.
+  - The service status reports the version of the mounted plugins.
+- mediawiki-backup: 2.7.0 → 2.8.0 (default of `MEDIAWIKI_BACKUP_VERSION`)
+  - The base image is now MariaDB 11.4 (LTS) instead of the end-of-life 10.10, which removes outdated system packages reported by security scanners; the database client keeps the previous behaviour (no TLS).
 - PluggableAuth: 7.1.0 → 7.4.0
   - Real name and e-mail address from the database are used when the login plugin does not provide them.
   - A login without a known return page now redirects to the login page with an error message.

@@ -51,7 +51,7 @@ services:
 
   # The wiki (www-data) has to write into the upload directory, which the service image creates for its own user
   eln-init:
-    image: ghcr.io/tibhannover/eln-smw-adapter:${ELN_SMW_ADAPTER_VERSION:-1.0.0}
+    image: ghcr.io/tibhannover/eln-smw-adapter:${ELN_SMW_ADAPTER_VERSION:-1.1.0}
     user: root
     command: ["chmod", "0777", "/app/uploads"]
     volumes:
@@ -61,7 +61,7 @@ services:
   # The credentials are sandbox values for the local test wiki only; MediaWiki requires bot passwords
   # of at least 32 characters from [0-9a-w]. Never put real credentials into this file.
   eln-smw-adapter:
-    image: ghcr.io/tibhannover/eln-smw-adapter:${ELN_SMW_ADAPTER_VERSION:-1.0.0}
+    image: ghcr.io/tibhannover/eln-smw-adapter:${ELN_SMW_ADAPTER_VERSION:-1.1.0}
     volumes:
       - eln-log:/app/log
       - eln-jobs:/app/jobs
@@ -109,7 +109,7 @@ services:
       retries: 42
 
   backup:
-    image: ghcr.io/gesinn-it-pub/mediawiki-backup:${MEDIAWIKI_BACKUP_VERSION:-2.7.0}
+    image: ghcr.io/gesinn-it-pub/mediawiki-backup:${MEDIAWIKI_BACKUP_VERSION:-2.8.0}
     volumes:
       - ./backup:/backup
       - *volume_wiki_images
