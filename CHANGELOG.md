@@ -9,7 +9,7 @@ This project adheres to [Semantic Versioning](https://semver.org/) and
 ### Added
 - feat(outdated): add `make outdated` to list pinned dependencies that can be updated on this MediaWiki line
   - Reads `context/Dockerfile` and `docker-compose.yml`, shows the newest version that declares support for the MediaWiki of the image; `OUTDATED_ARGS="--upstream"` shows the newest upstream version instead. `make lint` now also runs shellcheck on the script.
-
+- docs(compose): `docker-compose.override.yml.SAMPLE` shows how to limit Ofelia to its own compose project when several stacks run on one Docker host; without the filter the stacks share one job and the jobs of one wiki stay queued.
 ### Changed
 - ELN SMW adapter service: 1.0.0 → 1.1.0 (default of `ELN_SMW_ADAPTER_VERSION`)
   - Dry run: a request with `"dry_run": true` runs a plugin without writing to the wiki; this is what the dry run of `Special:ELNSMWAdapterUI` (2.1.0 and later) needs.

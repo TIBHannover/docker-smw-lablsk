@@ -11,3 +11,12 @@ services:
       - ${WIKI_PORT:-80}:80
     extra_hosts:
       - "host.docker.internal:host-gateway"
+
+  # Only needed when you run more than one stack on the same Docker host (for example two checkouts).
+  # Ofelia reads the Docker socket of the host and every wiki carries the same job name, so without a
+  # filter the stacks share one job: the jobs of one wiki (search index writes, SMW updates) then stay
+  # queued while Ofelia runs them in the other wiki. The filter limits Ofelia to its own compose project.
+  # Set COMPOSE_PROJECT_NAME (for example in .env) to the project name of this stack; if it is empty
+  # the filter matches nothing and no job runs at all.
+  # ofelia:
+  #   command: daemon --docker --docker-filter label=com.docker.compose.project=${COMPOSE_PROJECT_NAME}
