@@ -6,6 +6,8 @@ This project adheres to [Semantic Versioning](https://semver.org/) and
 
 ## [Unreleased]
 
+## [3.6.0] - 2026-12-16
+
 ### Added
 - feat(outdated): add `make outdated` to list pinned dependencies that can be updated on this MediaWiki line
   - Reads `context/Dockerfile` and `docker-compose.yml`, shows the newest version that declares support for the MediaWiki of the image; `OUTDATED_ARGS="--upstream"` shows the newest upstream version instead. `make lint` now also runs shellcheck on the script.
@@ -150,7 +152,8 @@ This project adheres to [Semantic Versioning](https://semver.org/) and
   - `$wgSmwCrc1153Version` → `$wgSmwLabLskVersion`
   - Consumers (smw-box, smw-config) need matching updates before deploying this image. The previous SMW1153-based contract remains available on the `2.x` branch.
 
-[Unreleased]: https://github.com/TIBHannover/docker-smw-lablsk/compare/3.5.0...HEAD
+[Unreleased]: https://github.com/TIBHannover/docker-smw-lablsk/compare/3.6.0...HEAD
+[3.6.0]: https://github.com/TIBHannover/docker-smw-lablsk/compare/3.5.0...3.6.0
 [3.5.0]: https://github.com/TIBHannover/docker-smw-lablsk/compare/3.4.0...3.5.0
 [3.4.0]: https://github.com/TIBHannover/docker-smw-lablsk/compare/3.3.2...3.4.0
 [3.3.2]: https://github.com/TIBHannover/docker-smw-lablsk/compare/3.3.1...3.3.2
