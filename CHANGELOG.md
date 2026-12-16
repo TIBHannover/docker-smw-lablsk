@@ -11,6 +11,10 @@ This project adheres to [Semantic Versioning](https://semver.org/) and
   - Reads `context/Dockerfile` and `docker-compose.yml`, shows the newest version that declares support for the MediaWiki of the image; `OUTDATED_ARGS="--upstream"` shows the newest upstream version instead. `make lint` now also runs shellcheck on the script.
 
 ### Changed
+- PluggableAuth: 7.1.0 → 7.4.0
+  - Real name and e-mail address from the database are used when the login plugin does not provide them.
+  - A login without a known return page now redirects to the login page with an error message.
+  - Optional support for back-channel logout.
 - OpenResearch Stack: 1.39.17-006 → 1.39.17-007
   - IDProvider: 2.0.3 → 3.0.2
     - Concurrent requests can no longer receive the same ID from a counter.

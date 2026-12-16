@@ -36,9 +36,9 @@ RUN \
     get-github-extension.sh ELNSMWAdapterUI 2.1.0 TIBHannover/eln-smw-adapter-ui && \
     #
     #
-    ### PluggableAuth (2024-02-23)
+    ### PluggableAuth (2025-02-18)
     ## Required by OpenIDConnect. Installed but not loaded by default; wikis enable it in their own settings
-    get-github-extension.sh PluggableAuth 7.1.0 && \
+    get-github-extension.sh PluggableAuth 7.4.0 && \
     #
     #
     ### OpenIDConnect (REL1_39-5ae6ab2)
