@@ -81,10 +81,10 @@ services:
       - wiki
 
   elasticsearch:
-    ## MW recommends to use their own images and sticking with the version even if a newer ES is available
+    ## We use our own images based on the official images but without Wikipedia specific plugins and additionally with multi platform support
     ## https://gitlab.wikimedia.org/repos/search-platform/cirrussearch-elasticsearch-image
     ## https://docker-registry.wikimedia.org/repos/search-platform/cirrussearch-elasticsearch-image/tags/
-    image: docker-registry.wikimedia.org/repos/search-platform/cirrussearch-elasticsearch-image:v7.10.2-12
+    image: ghcr.io/gesinn-it/mediawiki-elasticsearch:7.10.2-005
     volumes:
       - elasticsearch-data:/usr/share/elasticsearch/data
     environment:
