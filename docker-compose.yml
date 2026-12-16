@@ -84,17 +84,13 @@ services:
     ## We use our own images based on the official images but without Wikipedia specific plugins and additionally with multi platform support
     ## https://gitlab.wikimedia.org/repos/search-platform/cirrussearch-elasticsearch-image
     ## https://docker-registry.wikimedia.org/repos/search-platform/cirrussearch-elasticsearch-image/tags/
-    image: ghcr.io/gesinn-it/mediawiki-elasticsearch:7.10.2-005
+    image: ghcr.io/gesinn-it/mediawiki-elasticsearch:7.10.2-006
     volumes:
       - elasticsearch-data:/usr/share/elasticsearch/data
     environment:
       - discovery.type=single-node
       - "ES_JAVA_OPTS=-Xms512m -Xmx512m"
-    healthcheck:
-      test: curl -s http://elasticsearch:9200 >/dev/null || exit 1
-      interval: 10s
-      timeout: 5s
-      retries: 50
+    ## No healthcheck of our own: the image brings its own and has no curl
 
   mysql:
     image: mysql:8.4

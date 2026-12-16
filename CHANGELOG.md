@@ -20,7 +20,7 @@ This project adheres to [Semantic Versioning](https://semver.org/) and
   - Real name and e-mail address from the database are used when the login plugin does not provide them.
   - A login without a known return page now redirects to the login page with an error message.
   - Optional support for back-channel logout.
-- OpenResearch Stack: 1.39.17-006 → 1.39.17-007
+- OpenResearch Stack: 1.39.17-006 → 1.39.17-008
   - IDProvider: 2.0.3 → 3.0.2
     - Concurrent requests can no longer receive the same ID from a counter.
     - The database schema of its counter table is migrated when `update.php` runs (the `prefix` column becomes `varbinary(255) NOT NULL` with a unique index; duplicate prefix rows are merged first). Going back to the previous version needs a database backup.
@@ -38,7 +38,8 @@ This project adheres to [Semantic Versioning](https://semver.org/) and
   - chameleon-skin: 5.0.1 → 5.0.3, EditAccount: 3.1.1 → 3.1.2
     - Fixed the position of table captions; dependency security updates.
   - The Apache access log ends with the request duration in microseconds, and `TRUSTED_PROXIES` makes the real client address visible behind a reverse proxy.
-- Compose: memcached 1.6, MySQL 8.4 and mediawiki-backup 2.7.0 replace the floating tags; Elasticsearch uses the `mediawiki-elasticsearch` image 7.10.2-005; the wiki wait takes up to 900 s (`WAIT_FOR_WIKI_TIMEOUT`); the unused Ofelia mounts are removed.
+  - Every start ensures the search index: missing CirrusSearch indices are created, and indices that are new or were not filled completely are refilled; the marker `/data/.cirrus-indexed` records the last complete fill. After a switch of the Elasticsearch image no manual `update-search-index.sh` is needed.
+- Compose: memcached 1.6, MySQL 8.4 and mediawiki-backup 2.7.0 replace the floating tags; Elasticsearch uses the `mediawiki-elasticsearch` image 7.10.2-006, which brings its own healthcheck (no `curl`) and drops search indices created with the previous Wikimedia image on its own, so existing volumes keep working; the wiki wait takes up to 900 s (`WAIT_FOR_WIKI_TIMEOUT`); the unused Ofelia mounts are removed.
 - Build: the hadolint image of `make lint` is pinned; `actions/checkout` is v7.
 
 ## [3.5.0] - 2026-11-26
