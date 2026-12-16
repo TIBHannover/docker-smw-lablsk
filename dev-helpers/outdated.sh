@@ -76,10 +76,12 @@ WMF_BRANCH=REL1_$MW_MINOR
 MW_VER=$(printf '%s' "$MW_CORE" | sed -E 's/^([0-9]+\.[0-9]+\.[0-9]+).*/\1/')
 
 # Images whose tags are bound to a line: only the first N numeric components may
-# differ from the current tag (mediawiki-core 1.43.x must not offer 1.47.x).
+# differ from the current tag (mediawiki-core 1.43.x must not offer 1.47.x; mysql 8.4 is the LTS line and must not
+# offer the 9.x or 26.x tags).
 declare -A LINE_PIN=(
 	[ghcr.io/gesinn-it/mediawiki-core]=2
 	[gesinn/mediawiki]=2
+	[mysql]=2
 )
 
 TMP=$(mktemp -d)
