@@ -6,6 +6,28 @@ This project adheres to [Semantic Versioning](https://semver.org/) and
 
 ## [Unreleased]
 
+### Changed
+- OpenResearch Stack: 1.39.17-006 → 1.39.17-007
+  - IDProvider: 2.0.3 → 3.0.2
+    - Concurrent requests can no longer receive the same ID from a counter.
+    - The database schema of its counter table is migrated when `update.php` runs (the `prefix` column becomes `varbinary(255) NOT NULL` with a unique index; duplicate prefix rows are merged first). Going back to the previous version needs a database backup.
+  - PageForms: 2.4.0 → 2.5.1
+    - Links in the `values` of a field now give the page name as the option, also in the autocompletion of `combobox` and `tokens` inputs.
+    - The modules a form definition asks for (for example the slideshow of a `<gallery>`) are loaded again after a preview or a failed save.
+    - Query forms embedded in a page run again when the page was opened without a page title in the address, for example from the page history.
+    - Uploading a file for a `combobox` with `uploadable` inside a multiple-instance template fills the field of the right instance.
+  - SemanticDependencyUpdater: 4.2.0 → 4.3.3
+    - "Update Self" pages work reliably again and reload as soon as the update cycle is done.
+    - Fixed an endless reload loop after saving a page that ApprovedRevs shows at an older revision.
+    - Display titles are refreshed after an update, and pages created by the same save as their trigger are updated.
+  - DisplayTitle: 4.2.0 → 4.2.2
+    - Link texts are refreshed on pages linking via a redirect and on category pages when a display title changes.
+  - chameleon-skin: 5.0.1 → 5.0.3, EditAccount: 3.1.1 → 3.1.2
+    - Fixed the position of table captions; dependency security updates.
+  - The Apache access log ends with the request duration in microseconds, and `TRUSTED_PROXIES` makes the real client address visible behind a reverse proxy.
+- Compose: memcached 1.6, MySQL 8.4 and mediawiki-backup 2.7.0 replace the floating tags; Elasticsearch uses the `mediawiki-elasticsearch` image 7.10.2-005; the wiki wait takes up to 900 s (`WAIT_FOR_WIKI_TIMEOUT`); the unused Ofelia mounts are removed.
+- Build: the hadolint image of `make lint` is pinned; `actions/checkout` is v7.
+
 ## [3.5.0] - 2026-11-26
 
 ### Changed
