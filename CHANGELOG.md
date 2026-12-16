@@ -6,6 +6,10 @@ This project adheres to [Semantic Versioning](https://semver.org/) and
 
 ## [Unreleased]
 
+### Added
+- feat(outdated): add `make outdated` to list pinned dependencies that can be updated on this MediaWiki line
+  - Reads `context/Dockerfile` and `docker-compose.yml`, shows the newest version that declares support for the MediaWiki of the image; `OUTDATED_ARGS="--upstream"` shows the newest upstream version instead. `make lint` now also runs shellcheck on the script.
+
 ### Changed
 - OpenResearch Stack: 1.39.17-006 → 1.39.17-007
   - IDProvider: 2.0.3 → 3.0.2
