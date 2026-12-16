@@ -45,11 +45,9 @@ services:
     command: daemon --docker
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
-      - ./ofelia/config.ini:/config.ini
-      - ./ofelia/reports:/reports
 
   memcached:
-    image: memcached:latest
+    image: memcached:1.6
 
   # The wiki (www-data) has to write into the upload directory, which the service image creates for its own user
   eln-init:
@@ -99,7 +97,7 @@ services:
       retries: 50
 
   mysql:
-    image: mysql:8
+    image: mysql:8.4
     volumes:
       - mysql-data:/var/lib/mysql
     environment:
@@ -111,7 +109,7 @@ services:
       retries: 42
 
   backup:
-    image: ghcr.io/gesinn-it-pub/mediawiki-backup:${MEDIAWIKI_BACKUP_VERSION:-latest}
+    image: ghcr.io/gesinn-it-pub/mediawiki-backup:${MEDIAWIKI_BACKUP_VERSION:-2.7.0}
     volumes:
       - ./backup:/backup
       - *volume_wiki_images
@@ -133,7 +131,7 @@ services:
 
   wait-for-wiki:
     image: mintel/docker-wait-for-it
-    entrypoint: ['/opt/wait-for-it.sh', 'wiki:80', '-t', '120']
+    entrypoint: ['/opt/wait-for-it.sh', 'wiki:80', '-t', '${WAIT_FOR_WIKI_TIMEOUT:-900}']
     profiles:
       - no-up
 
